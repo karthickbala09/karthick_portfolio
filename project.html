@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Karthick Bala</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/4f8f7c8b0a.js" crossorigin="anonymous"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #111;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= NAVBAR ================= */
+    header {
+      width: 100%;
+      padding: 25px 70px;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-left a {
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-left a.active::after,
+    .nav-left a:hover::after {
+      content: "";
+      width: 100%;
+      height: 2px;
+      background: #111;
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+    }
+
+    .nav-right a {
+      font-size: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-right a:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ================= HEADER ================= */
+    .projects-header {
+      text-align: center;
+      padding: 40px 20px 30px;
+    }
+
+    .projects-header span {
+      color: #555;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .projects-header h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .projects-header p {
+      max-width: 760px;
+      margin: 20px auto;
+      color: #555;
+      line-height: 1.8;
+    }
+
+    /* ================= PROJECT GRID ================= */
+    .projects-section {
+      padding: 40px 70px 100px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      justify-items: center;
+    }
+
+    /* ================= SPLIT CARD ================= */
+    .project-wrapper {
+      width: 310px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: 0.4s ease;
+    }
+
+    .project-wrapper:hover {
+      transform: translateY(-10px);
+    }
+
+    /* Phone Card */
+    .phone-card {
+      width: 100%;
+      background: #fff;
+      border: 8px solid #111;
+      border-radius: 38px;
+      padding: 12px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .phone-card::before {
+      content: "";
+      width: 95px;
+      height: 20px;
+      background: #111;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 20px;
+      z-index: 5;
+    }
+
+    .phone-card img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 28px;
+      margin-top: 24px;
+      display: block;
+    }
+
+    /* Content Card */
+    .content-card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06);
+      min-height: 240px;
+    }
+
+    .content-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .content-card p {
+      color: #555;
+      line-height: 1.8;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .project-tags span {
+      padding: 8px 14px;
+      background: #111;
+      color: white;
+      font-size: 0.75rem;
+      border-radius: 20px;
+    }
+
+    /* Loading Card */
+    .loading-card {
+      justify-content: center;
+      align-items: center;
+    }
+
+    .loader-box {
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      width: 100%;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #ddd;
+      border-top: 5px solid #111;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 768px) {
+      header,
+      .projects-section {
+        padding-left: 25px;
+        padding-right: 25px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .projects-header h1 {
+        font-size: 2.8rem;
+      }
+
+      .project-wrapper {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .phone-card img {
+        height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="project.html" class="active">Projects</a>
+    </div>
+
+    <div class="nav-right">
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fas fa-envelope"></i></a>
+    </div>
+  </nav>
+</header>
+
+<!-- HEADER -->
+<section class="projects-header">
+  <span>My Work</span>
+  <h1>Featured Projects</h1>
+  <p>
+    A showcase of innovative applications and digital products I built by transforming ideas into impactful user experiences.
+  </p>
+</section>
+
+<!-- PROJECT SECTION -->
+<section class="projects-section">
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-wrapper">
+      <div class="phone-card">
+        <img src="ss.jpeg" alt="SMART SOUND">
+      </div>
+      <div class="content-card">
+        <h3>SMART SOUND</h3>
+        <p>
+          An intelligent audio safety system that automatically pauses playback,
+          manages listening time, and promotes healthier hearing habits.
+        </p>
+        
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-wrapper">
+      <div class="phone-card">
+        <img src="food.jpeg" alt="Foodify">
+      </div>
+      <div class="content-card">
+        <h3>Foodify</h3>
+        <p>
+          A smart recipe and cooking assistant that helps users discover meals,
+          cook efficiently, and enjoy personalized food experiences.
+        </p>
+        
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-wrapper">
+      <div class="phone-card">
+        <img src="fixit.jpeg" alt="FixIt">
+      </div>
+      <div class="content-card">
+        <h3>FixIt</h3>
+        <p>
+          A campus maintenance platform that streamlines issue reporting,
+          tracking, and repair management for students and staff.
+        </p>
+        
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-wrapper">
+      <div class="phone-card">
+        <img src="ecom.jpeg" alt="Ecommerce App">
+      </div>
+      <div class="content-card">
+        <h3>Ecommerce App</h3>
+        <p>
+          A sleek e-commerce front-end focused on product browsing,
+          modern shopping flow, and seamless digital purchasing.
+        </p>
+        
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="project-wrapper loading-card">
+      <div class="loader-box">
+        <div class="loader"></div>
+        <h3>More Projects Loading...</h3>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
